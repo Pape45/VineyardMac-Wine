@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "runtimeVersion": "4.0.0-beta.3",
+  "minimumMacOSVersion": "15.0",
+  "components": [
+    {
+      "name": "Wine",
+      "version": "7.7 with VineyardMac GPTK 4 beta 2 backports",
+      "sourceURL": "https://github.com/Pape45/VineyardMac-Wine/commit/8e3f45a222dc4c0ff5aa3e18690737b40fd526da"
+    },
+    {
+      "name": "D3DMetal",
+      "version": "4.0b2",
+      "sourceURL": "https://developer.apple.com/games/game-porting-toolkit/"
+    },
+    {
+      "name": "DXVK",
+      "version": "Whisky patched DXVK",
+      "sourceURL": "https://github.com/Whisky-App/Whisky/commit/1e14844ad74248862ca8ef892249a342ed7617fa"
+    },
+    {
+      "name": "MoltenVK",
+      "version": "1.4.2",
+      "sourceURL": "https://formulae.brew.sh/formula/molten-vk"
+    },
+    {
+      "name": "GStreamer",
+      "version": "1.28.6_1",
+      "sourceURL": "https://formulae.brew.sh/formula/gstreamer"
+    },
+    {
+      "name": "Winetricks",
+      "version": "20260125",
+      "sourceURL": "https://github.com/Winetricks/winetricks/releases/tag/20260125"
+    },
+    {
+      "name": "Wine Mono",
+      "version": "7.4.1",
+      "sourceURL": "https://github.com/madewokherd/wine-mono/releases/tag/wine-mono-7.4.1"
+    }
+  ],
+  "sources": {
+    "appleEvaluationEnvironment": {
+      "fileName": "Evaluation_environment_for_Windows_games_4.0_beta_2.dmg",
+      "sha256": "6248a0edc61553790753e5e9c060b8e53c940ed197f11409dcc34a35e05becc1",
+      "url": "https://developer.apple.com/games/game-porting-toolkit/"
+    },
+    "wine": {
+      "commit": "8e3f45a222dc4c0ff5aa3e18690737b40fd526da",
+      "url": "https://github.com/Pape45/VineyardMac-Wine/commit/8e3f45a222dc4c0ff5aa3e18690737b40fd526da"
+    },
+    "dxvk": {
+      "commit": "1e14844ad74248862ca8ef892249a342ed7617fa",
+      "url": "https://github.com/Whisky-App/Whisky/commit/1e14844ad74248862ca8ef892249a342ed7617fa",
+      "x86SHA256": {
+        "d3d9.dll": "26d8a5a98f97a04fea1fccd9465a9afd57725f5b36b30b0628b3633603624b90",
+        "d3d10core.dll": "2277187a4e13fc2049fe28cb8dd05b34b48c68031c386c3597ba0e18b0c3d327",
+        "d3d11.dll": "f79d417f675d00008375eb4ea2318af6fcd0b27971d604d3cf345a0dcfa998a0",
+        "dxgi.dll": "32ed31b33130ce8ee38f3044419dd3ec6c4f50bb2c5b8a5e2a9dca45fc4e9837"
+      },
+      "x86_64SHA256": {
+        "d3d9.dll": "8060b9b70d1b36f6952af83a3ebdab3395c8045fec94e09919b7a967f3bccb68",
+        "d3d10core.dll": "0fa08bba860c63e3abeeabfc96d0e7aa327411a975f8f23d2dc63594ef5f796e",
+        "d3d11.dll": "0ff0b0835dde29556bd01dfce7b1ae348d7f229cb1e1a37cc71ea1a028beeca4",
+        "dxgi.dll": "7cd6f8d42be51ac7fd65bde72c94843de5196c065d29c2469ebbbc2966e0d30f"
+      }
+    }
+  },
+  "licenses": [
+    {
+      "component": "Apple Game Porting Toolkit",
+      "path": "Licenses/Apple/License.rtf",
+      "sha256": "5abb2d059be217663b00e8fd37e14411d374e11d17e3b744eebd49b8d17118c8"
+    },
+    {
+      "component": "Apple Game Porting Toolkit acknowledgements",
+      "path": "Licenses/Apple/Acknowledgements.rtf",
+      "sha256": "6f3aa835f6d0d06f89997d0a346a209e39a8105521fd939e096c5b24dc0cb0a6"
+    },
+    {
+      "component": "Apple Game Porting Toolkit readme",
+      "path": "Licenses/Apple/Read Me.rtf",
+      "sha256": "e839eab82b8a31713ebc090c6f0621bcafe229a4a0bd08861a08e323c0c8f087"
+    },
+    {
+      "component": "Wine",
+      "path": "Licenses/Wine/LICENSE",
+      "sha256": "7c360930e51d56c8fa12fe1df8ed348ac77a9ad73f9582a303919469399b3ce4"
+    },
+    {
+      "component": "Wine LGPL-2.1",
+      "path": "Licenses/Wine/COPYING.LIB",
+      "sha256": "e237fa56668030e928551ddd60f05df5fe957f75eab874bbd017e085ed722e7c"
+    },
+    {
+      "component": "D3DMetal third-party notices",
+      "path": "Wine/lib/external/D3DMetal.framework/Versions/A/Resources/LICENSE",
+      "sha256": "553d0035773ddd1590045f8fdc3a4c6ead31e36336721aeca8421e88ed1c9f80"
+    }
+  ]
+}

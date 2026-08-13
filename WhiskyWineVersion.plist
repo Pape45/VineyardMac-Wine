@@ -5,7 +5,7 @@
 	<key>version</key>
 	<dict>
 		<key>build</key>
-		<string>1</string>
+		<string>3</string>
 		<key>major</key>
 		<integer>4</integer>
 		<key>minor</key>
@@ -13,7 +13,7 @@
 		<key>patch</key>
 		<integer>0</integer>
 		<key>preRelease</key>
-		<string>beta.1</string>
+		<string>beta.3</string>
 	</dict>
 </dict>
 </plist>
