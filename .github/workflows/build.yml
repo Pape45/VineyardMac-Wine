@@ -4,12 +4,6 @@ on:
   pull_request:
   push:
   workflow_dispatch:
-    inputs:
-      upload_to_r2:
-        description: Upload Libraries.tar.gz, WhiskyWineVersion.plist, and SUMS.sha to R2
-        required: false
-        type: boolean
-        default: false
 
 env: 
   CC: clang
@@ -738,18 +732,3 @@ jobs:
         with:
           name: WhiskyWineVersion
           path: WhiskyWineVersion.plist
-
-      - name: Upload Libraries to VineyardMac R2
-        if: ${{ github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.upload_to_r2 }}
-        env:
-          RCLONE_CONFIG_R2_TYPE: s3
-          RCLONE_CONFIG_R2_PROVIDER: Cloudflare
-          RCLONE_CONFIG_R2_ACL: private
-          RCLONE_CONFIG_R2_ACCESS_KEY_ID: ${{ secrets.RCLONE_ACCESS_KEY_ID }}
-          RCLONE_CONFIG_R2_SECRET_ACCESS_KEY: ${{ secrets.RCLONE_SECRET_ACCESS_KEY }}
-          RCLONE_CONFIG_R2_ENDPOINT: ${{ secrets.RCLONE_ENDPOINT }}
-        run: |
-          brew install rclone
-          rclone copy Libraries.tar.gz r2:vineyardmac/Wine
-          rclone copy WhiskyWineVersion.plist r2:vineyardmac/Wine
-          rclone copy SUMS.sha r2:vineyardmac/Wine
