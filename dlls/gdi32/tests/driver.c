@@ -44,6 +44,7 @@ static NTSTATUS (WINAPI *pD3DKMTCheckVidPnExclusiveOwnership)(const D3DKMT_CHECK
 static NTSTATUS (WINAPI *pD3DKMTCloseAdapter)(const D3DKMT_CLOSEADAPTER *);
 static NTSTATUS (WINAPI *pD3DKMTCreateDevice)(D3DKMT_CREATEDEVICE *);
 static NTSTATUS (WINAPI *pD3DKMTDestroyDevice)(const D3DKMT_DESTROYDEVICE *);
+static NTSTATUS (WINAPI *pD3DKMTEnumAdapters2)(D3DKMT_ENUMADAPTERS2 *);
 static NTSTATUS (WINAPI *pD3DKMTOpenAdapterFromDeviceName)(D3DKMT_OPENADAPTERFROMDEVICENAME *);
 static NTSTATUS (WINAPI *pD3DKMTOpenAdapterFromGdiDisplayName)(D3DKMT_OPENADAPTERFROMGDIDISPLAYNAME *);
 static NTSTATUS (WINAPI *pD3DKMTOpenAdapterFromHdc)(D3DKMT_OPENADAPTERFROMHDC *);
@@ -166,6 +167,49 @@ static void test_D3DKMTOpenAdapterFromHdc(void)
         status = pD3DKMTCloseAdapter(&close_adapter_desc);
         ok(status == STATUS_SUCCESS, "Got unexpected return code %#lx.\n", status);
     }
+}
+
+static void test_D3DKMTEnumAdapters2(void)
+{
+    D3DKMT_ENUMADAPTERS2 enum_desc = {0};
+    D3DKMT_CLOSEADAPTER close_desc;
+    NTSTATUS status;
+    UINT i;
+
+    if (!pD3DKMTEnumAdapters2)
+    {
+        win_skip("D3DKMTEnumAdapters2() is missing.\n");
+        return;
+    }
+
+    status = pD3DKMTEnumAdapters2(NULL);
+    ok(status == STATUS_INVALID_PARAMETER, "Got unexpected return code %#lx.\n", status);
+
+    status = pD3DKMTEnumAdapters2(&enum_desc);
+    ok(status == STATUS_SUCCESS, "Got unexpected return code %#lx.\n", status);
+    ok(enum_desc.NumAdapters, "Expected at least one adapter.\n");
+
+    enum_desc.pAdapters = calloc(enum_desc.NumAdapters + 1, sizeof(*enum_desc.pAdapters));
+    ok(!!enum_desc.pAdapters, "Failed to allocate adapter array.\n");
+    if (!enum_desc.pAdapters) return;
+
+    status = pD3DKMTEnumAdapters2(&enum_desc);
+    ok(status == STATUS_SUCCESS, "Got unexpected return code %#lx.\n", status);
+    ok(enum_desc.NumAdapters, "Expected at least one adapter.\n");
+
+    for (i = 0; i < enum_desc.NumAdapters; ++i)
+    {
+        ok(enum_desc.pAdapters[i].hAdapter, "Expected a valid adapter handle.\n");
+        close_desc.hAdapter = enum_desc.pAdapters[i].hAdapter;
+        status = pD3DKMTCloseAdapter(&close_desc);
+        ok(status == STATUS_SUCCESS, "Got unexpected return code %#lx.\n", status);
+    }
+
+    enum_desc.NumAdapters = 0;
+    status = pD3DKMTEnumAdapters2(&enum_desc);
+    ok(status == STATUS_BUFFER_TOO_SMALL, "Got unexpected return code %#lx.\n", status);
+    ok(enum_desc.NumAdapters, "Expected required adapter capacity.\n");
+    free(enum_desc.pAdapters);
 }
 
 static void test_D3DKMTCloseAdapter(void)
@@ -896,6 +940,7 @@ START_TEST(driver)
     pD3DKMTCloseAdapter = (void *)GetProcAddress(gdi32, "D3DKMTCloseAdapter");
     pD3DKMTCreateDevice = (void *)GetProcAddress(gdi32, "D3DKMTCreateDevice");
     pD3DKMTDestroyDevice = (void *)GetProcAddress(gdi32, "D3DKMTDestroyDevice");
+    pD3DKMTEnumAdapters2 = (void *)GetProcAddress(gdi32, "D3DKMTEnumAdapters2");
     pD3DKMTOpenAdapterFromDeviceName = (void *)GetProcAddress(gdi32, "D3DKMTOpenAdapterFromDeviceName");
     pD3DKMTOpenAdapterFromGdiDisplayName = (void *)GetProcAddress(gdi32, "D3DKMTOpenAdapterFromGdiDisplayName");
     pD3DKMTOpenAdapterFromHdc = (void *)GetProcAddress(gdi32, "D3DKMTOpenAdapterFromHdc");
@@ -906,6 +951,7 @@ START_TEST(driver)
 
     test_D3DKMTOpenAdapterFromGdiDisplayName();
     test_D3DKMTOpenAdapterFromHdc();
+    test_D3DKMTEnumAdapters2();
     test_D3DKMTCloseAdapter();
     test_D3DKMTCreateDevice();
     test_D3DKMTDestroyDevice();

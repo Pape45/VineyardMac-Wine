@@ -40,6 +40,7 @@
     SYSCALL_ENTRY( NtGdiCreateSolidBrush ) \
     SYSCALL_ENTRY( NtGdiDdDDICloseAdapter ) \
     SYSCALL_ENTRY( NtGdiDdDDICreateDevice ) \
+    SYSCALL_ENTRY( NtGdiDdDDIEnumAdapters2 ) \
     SYSCALL_ENTRY( NtGdiDdDDIOpenAdapterFromDeviceName ) \
     SYSCALL_ENTRY( NtGdiDdDDIOpenAdapterFromHdc ) \
     SYSCALL_ENTRY( NtGdiDdDDIOpenAdapterFromLuid ) \
