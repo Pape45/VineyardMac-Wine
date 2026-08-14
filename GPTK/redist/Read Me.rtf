@@ -13,7 +13,7 @@
 \margl1440\margr1440\vieww24520\viewh15880\viewkind1
 \pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
 
-\f0\b\fs36 \cf0 Evaluation environment for Windows games \cf2 4.0 beta 1\cf0  README\
+\f0\b\fs36 \cf0 Evaluation environment for Windows games \cf2 4.0 beta 2\cf0  README\
 \pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
 
 \f1\b0\fs24 \cf0 \
@@ -49,14 +49,14 @@ The evaluation environment for Windows games is now a subset of the expanded Gam
 While simple to use once configured and installed, the evaluation environment for Windows games can take time to configure and use correctly depending on your proficiency and comfort with command-line tools and your experience using translation tools like WINE. The following free and commercial products incorporate the supplemental evaluation layers from this distribution within a pre-built WINE environment.\
 \
 \pard\tx220\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\li720\fi-720\pardirnatural\partightenfactor0
-\ls2\ilvl0\cf0 {\listtext	\uc0\u8226 	}Dean Greer\'92s (aka GCenX)
-\f0\b homebrew-wine
-\f1\b0 ({\field{\*\fldinst{HYPERLINK "https://github.com/Gcenx/homebrew-wine"}}{\fldrslt https://github.com/Gcenx/homebrew-wine}}) and
+\ls2\ilvl0\cf0 {\listtext	\uc0\u8226 	}Dean Greer\'92s (aka GCenX) 
+\f0\b homebrew-wine 
+\f1\b0 ({\field{\*\fldinst{HYPERLINK "https://github.com/Gcenx/homebrew-wine"}}{\fldrslt https://github.com/Gcenx/homebrew-wine}}) and 
 \f0\b game-porting-toolkit
-\f1\b0  ({\field{\*\fldinst{HYPERLINK "https://github.com/Gcenx/game-porting-toolkit/releases"}}{\fldrslt https://github.com/Gcenx/game-porting-toolkit}}) casks  - use
+\f1\b0  ({\field{\*\fldinst{HYPERLINK "https://github.com/Gcenx/game-porting-toolkit/releases"}}{\fldrslt https://github.com/Gcenx/game-porting-toolkit}}) casks  - use 
 \f2\b brew install --cask --no-quarantine gcenx/wine/<XYZZY>
 \f1\b0  to easily install either of the more complete environments and the graphical translation layer.\
-{\listtext	\uc0\u8226 	}CodeWeaver\'92s
+{\listtext	\uc0\u8226 	}CodeWeaver\'92s 
 \f0\b CrossOver
 \f1\b0 . ({\field{\*\fldinst{HYPERLINK "https://www.codeweavers.com/crossover"}}{\fldrslt https://www.codeweavers.com/crossover}}) CodeWeavers offers a 14-day free trial of CrossOver, which includes integration of the graphical translation layer.\
 \pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
@@ -68,14 +68,14 @@ While simple to use once configured and installed, the evaluation environment fo
 \pard\tx220\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\li720\fi-720\sb240\pardirnatural\partightenfactor0
 \ls3\ilvl0\cf0 {\listtext	\uc0\u8226 	}
 \f0\b homebrew-wine
-\f1\b0  and
+\f1\b0  and 
 \f0\b game-porting-toolkit
 \f1\b0  casks - you can replace the copies of the evaluation environment libraries found at /Applications/Game\\ Porting\\ Toolkit.app/Contents/Resources/wine/lib/ with the libraries from this distribution:\
 \pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\li1438\fi-3\sb120\pardirnatural\partightenfactor0
 
 \f3 \cf0 cd /Applications/Game\\ Porting\\ Toolkit.app/Contents/Resources/wine/lib\
 mv external external.old; mv wine wine.old\
-ditto "/Volumes/Evaluation environment for Windows games 4.0 beta 1/redist/lib/" .
+ditto "/Volumes/Evaluation environment for Windows games 4.0 beta 2/redist/lib/" .
 \f1 \
 \pard\tx220\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\li720\fi-720\sb240\pardirnatural\partightenfactor0
 \ls4\ilvl0\cf0 {\listtext	\uc0\u8226 	}
@@ -85,7 +85,7 @@ ditto "/Volumes/Evaluation environment for Windows games 4.0 beta 1/redist/lib/"
 
 \f3 \cf0 cd /Applications/CrossOver.app/Contents/SharedSupport/CrossOver/lib64/apple_gptk\
 mv external external.old; mv wine wine.old\
-ditto "/Volumes/Evaluation environment for Windows games 4.0 beta 1/redist/lib/" .
+ditto "/Volumes/Evaluation environment for Windows games 4.0 beta 2/redist/lib/" .
 \f1 \
 \pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
 \cf0 \
@@ -96,24 +96,24 @@ ditto "/Volumes/Evaluation environment for Windows games 4.0 beta 1/redist/lib/"
 \
 To enable experimental MetalFX integration, perform the following steps:\
 \pard\tx220\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\li720\fi-720\sb240\pardirnatural\partightenfactor0
-\cf0 	\'95	Rename
+\cf0 	\'95	Rename 
 \f3 wine/x86_64-unix/nvngx-on-metalfx.so
-\f1  to
+\f1  to 
 \f3 wine/x86_64-unix/nvngx.so
 \f1  if this hasn\'92t already been done\
 \pard\tx220\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\li720\fi-720\pardirnatural\partightenfactor0
-\ls5\ilvl0\cf0 {\listtext	\uc0\u8226 	}Rename
+\ls5\ilvl0\cf0 {\listtext	\uc0\u8226 	}Rename 
 \f3 wine/x86_64-windows/nvngx-on-metalfx.dll
-\f1  to
+\f1  to 
 \f3 wine/x86_64-windows/nvngx.dll
 \f1  if this hasn\'92t already been done\
-{\listtext	\uc0\u8226 	}Copy both
+{\listtext	\uc0\u8226 	}Copy both 
 \f3 nvngx.dll
-\f1  and
+\f1  and 
 \f3 nvapi64.dll
-\f1  to the
+\f1  to the 
 \f3 windows\\system32
-\f1  directory your Wine prefix\'92s virtual C: drive (open
+\f1  directory your Wine prefix\'92s virtual C: drive (open 
 \f3 ~/my-game-prefix/drive_c/windows/system32
 \f1 )\
 \pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
@@ -146,7 +146,7 @@ Environment variables can be used to control some aspects of translation and emu
 \pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\tx9060\li1331\fi-854\pardirnatural\partightenfactor0
 
 \f2\b \cf0 D3DM_MTL4
-\f1\b0  - On macOS 27 or later, setting this environment variable to 1 (ON) enables the Metal 4 backend for D3DMetal\'92s DirectX 12 translation layer. Setting this environment variable to 0 (OFF) uses the default backend.\
+\f1\b0  - On macOS 27 or later, the Metal 4 backend for D3DMetal\'92s DirectX 12 translation layer is enabled by default (1, ON). Setting this environment variable to 0 (OFF) disables the Metal 4 backend and uses the Metal 3 backend.\
 \pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\tx9060\pardirnatural\partightenfactor0
 \cf0 \
 \pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\tx9060\li1331\fi-854\pardirnatural\partightenfactor0
@@ -160,11 +160,11 @@ Environment variables can be used to control some aspects of translation and emu
 \f0\b\fs28 \cf0 Logging
 \f1\b0\fs24 \
 \
-Logging output will appear in the Terminal window in which you launch your game as well as the system log, which can be viewed with the Console app found in Applications
-\f4 \uc0\u9656
-\f1  Utilities. Log messages from the evaluation environment for Windows games are prefixed with
+Logging output will appear in the Terminal window in which you launch your game as well as the system log, which can be viewed with the Console app found in Applications 
+\f4 \uc0\u9656 
+\f1  Utilities. Log messages from the evaluation environment for Windows games are prefixed with 
 \f0\b D3DM
-\f1\b0  and are logged to the system log using the "D3DMetal" category. If you are experiencing an issue and want to send logging information through https://feedbackassistant.apple.com, please attach and send the full logs without filtering to
+\f1\b0  and are logged to the system log using the "D3DMetal" category. If you are experiencing an issue and want to send logging information through https://feedbackassistant.apple.com, please attach and send the full logs without filtering to 
 \f0\b D3DM.
 \f1\b0 \
 \
@@ -173,25 +173,25 @@ Logging output will appear in the Terminal window in which you launch your game 
 \
 \pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\tx9060\li1331\fi-853\pardirnatural\partightenfactor0
 
-\f2\fs24 \cf0 Note: You will need to disable System Integrity Protection (SIP) ({\field{\*\fldinst{HYPERLINK "https://developer.apple.com/documentation/security/disabling_and_enabling_system_integrity_protection"}}{\fldrslt
+\f2\fs24 \cf0 Note: You will need to disable System Integrity Protection (SIP) ({\field{\*\fldinst{HYPERLINK "https://developer.apple.com/documentation/security/disabling_and_enabling_system_integrity_protection"}}{\fldrslt 
 \f1\b0 https://developer.apple.com/documentation/security/disabling_and_enabling_system_integrity_protection}}
 \f1\b0 )
 \f2\b  to debug CrossOver's Wine processes. Reenable SIP after you finish debugging. You will need macOS 27 or higher to use gpucapture.\
 \pard\tx220\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\li720\fi-720\sb240\pardirnatural\partightenfactor0
 
-\f1\b0 \cf0 	\'95	Compile your shaders with embedded debug information ({\field{\*\fldinst{HYPERLINK "https://developer.apple.com/metal/shader-converter/#shader"}}{\fldrslt https://developer.apple.com/metal/shader-converter/#shader}}) by passing
+\f1\b0 \cf0 	\'95	Compile your shaders with embedded debug information ({\field{\*\fldinst{HYPERLINK "https://developer.apple.com/metal/shader-converter/#shader"}}{\fldrslt https://developer.apple.com/metal/shader-converter/#shader}}) by passing 
 \f3 -Zi -Qembed_debug
 \f1  to the DX Compiler.\
 	\'95	In CrossOver, select a bottle to launch your game from.\
 	\'95	Enable D3DMetal in the Advanced Settings for the bottle.\
-	\'95	Launch your game by clicking Run Command, choosing your game executable, and inserting the following environment variables to enable Metal debugging and processing of debug information:
+	\'95	Launch your game by clicking Run Command, choosing your game executable, and inserting the following environment variables to enable Metal debugging and processing of debug information: 
 \f2\b MTL_CAPTURE_ENABLED=1 D3DM_DXIL_PROCESS_DEBUG_INFORMATION=1\
 
-\f1\b0 	\'95	Run
+\f1\b0 	\'95	Run 
 \f3 gpucapture list
 \f1  in Terminal to find the PID of your running game.\
-	\'95	Run
-\f3 gpucapture start \'97-pid $PID
+	\'95	Run 
+\f3 gpucapture start \'97-pid $PID 
 \f1 to begin a GPU trace capture.\
 	\'95	After the capture completes, you can replay the GPU trace file ({\field{\*\fldinst{HYPERLINK "https://developer.apple.com/documentation/xcode/replaying-a-gpu-trace-file"}}{\fldrslt https://developer.apple.com/documentation/xcode/replaying-a-gpu-trace-file}}).\
 \pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
@@ -206,7 +206,7 @@ Logging output will appear in the Terminal window in which you launch your game 
 \f0\b \cf0 My game won't run and crashes with an invalid instruction or complains about lack of certain instruction extensions
 \f1\b0 \
 \
-Invalid instruction crashes are sometimes caused when the Rosetta 2 instruction translation layer is unable to translate CPU instructions. You may be able to recompile a version of your game without certain instructions in order to evaluate its potential on Apple Silicon with the Game Porting Toolkit when you hit this error. You may also be able to use the
+Invalid instruction crashes are sometimes caused when the Rosetta 2 instruction translation layer is unable to translate CPU instructions. You may be able to recompile a version of your game without certain instructions in order to evaluate its potential on Apple Silicon with the Game Porting Toolkit when you hit this error. You may also be able to use the 
 \f5 ROSETTA_ADVERTISE_AVX
 \f1  environment variable to ensure your game recognizes available translation instruction extensions. When porting your code natively to Apple Silicon there are a variety or NEON and ARM instructions which offer high-performance replacements for AVX / AVX2, BMI, F16c and other less common instruction set extensions.\
 \
@@ -224,13 +224,13 @@ You may be able to rebuild a custom version of your game in your Windows develop
 \
 First, make sure you have selected an appropriate Windows version in winecfg. This affects the major and minor Windows versions that are reported to your game.\
 \
-If your game checks for a specific minimum or an exact build version, you can alter this value by changing the
+If your game checks for a specific minimum or an exact build version, you can alter this value by changing the 
 \f3 CurrentBuild
-\f1  and
+\f1  and 
 \f3 CurrentBuildNumber
-\f1  values of the
+\f1  values of the 
 \f3 HKEY_LOCAL_MACHINE\\Software\\Microsoft\\Windows NT
-\f1  registry key. You must perform this step
+\f1  registry key. You must perform this step 
 \f6\i after
 \f1\i0  selecting a Windows version in winecfg.\
 \

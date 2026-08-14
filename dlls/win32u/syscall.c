@@ -49,6 +49,7 @@ static void * const syscalls[] =
     NtGdiCreateSolidBrush,
     NtGdiDdDDICloseAdapter,
     NtGdiDdDDICreateDevice,
+    NtGdiDdDDIEnumAdapters2,
     NtGdiDdDDIOpenAdapterFromDeviceName,
     NtGdiDdDDIOpenAdapterFromHdc,
     NtGdiDdDDIOpenAdapterFromLuid,

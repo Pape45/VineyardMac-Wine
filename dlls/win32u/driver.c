@@ -1365,6 +1365,45 @@ NTSTATUS WINAPI NtGdiDdDDICloseAdapter( const D3DKMT_CLOSEADAPTER *desc )
 }
 
 /******************************************************************************
+ *           NtGdiDdDDIEnumAdapters2    (win32u.@)
+ */
+NTSTATUS WINAPI NtGdiDdDDIEnumAdapters2( D3DKMT_ENUMADAPTERS2 *desc )
+{
+    D3DKMT_OPENADAPTERFROMLUID open_desc = {0};
+    D3DKMT_ADAPTERINFO adapter = {0};
+    NTSTATUS status;
+
+    TRACE("(%p)\n", desc);
+
+    if (!desc) return STATUS_INVALID_PARAMETER;
+
+    if (!desc->pAdapters)
+    {
+        desc->NumAdapters = 1;
+        return STATUS_SUCCESS;
+    }
+
+    if (!desc->NumAdapters)
+    {
+        desc->NumAdapters = 1;
+        return STATUS_BUFFER_TOO_SMALL;
+    }
+
+    if ((status = NtGdiDdDDIOpenAdapterFromLuid( &open_desc )))
+    {
+        desc->NumAdapters = 0;
+        return status;
+    }
+
+    adapter.hAdapter = open_desc.hAdapter;
+    adapter.AdapterLuid = open_desc.AdapterLuid;
+    adapter.NumOfSources = 1;
+    desc->pAdapters[0] = adapter;
+    desc->NumAdapters = 1;
+    return STATUS_SUCCESS;
+}
+
+/******************************************************************************
  *           NtGdiDdDDIOpenAdapterFromDeviceName    (win32u.@)
  */
 NTSTATUS WINAPI NtGdiDdDDIOpenAdapterFromDeviceName( D3DKMT_OPENADAPTERFROMDEVICENAME *desc )
